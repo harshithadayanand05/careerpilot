@@ -2,10 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.db.database import Base, engine
+
+# Creates all tables that don't exist yet, based on the models we've defined.
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.app_name)
 
-# Allow the React dev server to call this API during development.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
