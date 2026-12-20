@@ -5,6 +5,15 @@ import './index.css'
 import Landing from './pages/Landing.jsx'
 import DashboardLayout from './layouts/DashboardLayout.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Profile from './pages/Profile.jsx'
+import PlacementHub from './pages/PlacementHub.jsx'
+import GovtJobHub from './pages/GovtJobHub.jsx'
+import Learning from './pages/Learning.jsx'
+import Assistant from './pages/Assistant.jsx'
+import Planner from './pages/Planner.jsx'
+import MockTests from './pages/MockTests.jsx'
+import Opportunities from './pages/Opportunities.jsx'
+import Settings from './pages/Settings.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -13,6 +22,15 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<Landing />} />
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="placements" element={<PlacementHub />} />
+          <Route path="govt-jobs" element={<GovtJobHub />} />
+          <Route path="learning" element={<Learning />} />
+          <Route path="assistant" element={<Assistant />} />
+          <Route path="planner" element={<Planner />} />
+          <Route path="mock-tests" element={<MockTests />} />
+          <Route path="opportunities" element={<Opportunities />} />
+          <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>
     </BrowserRouter>
