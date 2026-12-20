@@ -17,7 +17,7 @@ function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a href="#login" className="rounded-lg px-4 py-2 text-sm font-medium text-slate-200 transition hover:text-white">
+          <a href="/login" className="rounded-lg px-4 py-2 text-sm font-medium text-slate-200 transition hover:text-white">
             Log in
           </a>
           <a href="#register" className="rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:opacity-90">
