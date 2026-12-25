@@ -28,3 +28,9 @@ from app.models.student_profile import StudentProfile  # noqa: E402, F401
 from app.models.company import Company  # noqa: E402, F401
 from app.models.opportunity import Opportunity  # noqa: E402, F401
 from app.models.application import Application  # noqa: E402, F401
+from app.models.user import User  # noqa: E402, F401
+from app.models.student_profile import StudentProfile  # noqa: E402, F401
+from app.models.company import Company  # noqa: E402, F401
+from app.models.opportunity import Opportunity  # noqa: E402, F401
+from app.models.application import Application  # noqa: E402, F401
+from app.models.practice_question import PracticeQuestion  # noqa: E402, F401
