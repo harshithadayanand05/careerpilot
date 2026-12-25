@@ -41,6 +41,11 @@ async function authedFetch(path, options = {}) {
     throw new Error(error.detail || "Request failed")
   }
 
+  // DELETE (204) and similar responses have no body to parse.
+  if (response.status === 204) {
+    return null
+  }
+
   return response.json()
 }
 
@@ -52,5 +57,33 @@ export function updateProfile(data) {
   return authedFetch("/profile", {
     method: "PUT",
     body: JSON.stringify(data),
+  })
+}
+
+export function getCompanies() {
+  return authedFetch("/companies")
+}
+
+export function getPracticeQuestions() {
+  return authedFetch("/practice-questions")
+}
+
+export function createPracticeQuestion(data) {
+  return authedFetch("/practice-questions", {
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+export function updatePracticeQuestion(id, isCompleted) {
+  return authedFetch(`/practice-questions/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({ is_completed: isCompleted }),
+  })
+}
+
+export function deletePracticeQuestion(id) {
+  return authedFetch(`/practice-questions/${id}`, {
+    method: "DELETE",
   })
 }
