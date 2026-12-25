@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: '🏠', end: true },
@@ -14,6 +15,14 @@ const navItems = [
 ]
 
 function DashboardLayout() {
+  const { logout } = useAuth()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/login')
+  }
+
   return (
     <div className="flex min-h-screen bg-slate-100">
       <aside className="flex w-64 flex-col bg-slate-900 px-4 py-6">
@@ -44,7 +53,15 @@ function DashboardLayout() {
           ))}
         </nav>
 
-        <div className="mt-auto rounded-lg bg-slate-800 px-3 py-3">
+        <button
+          onClick={handleLogout}
+          className="mb-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
+        >
+          <span>🚪</span>
+          <span>Log out</span>
+        </button>
+
+        <div className="rounded-lg bg-slate-800 px-3 py-3">
           <p className="text-xs font-medium text-slate-400">Logged in as</p>
           <p className="truncate text-sm font-semibold text-white">Student Name</p>
         </div>
