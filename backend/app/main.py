@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.db.database import Base, engine
-from app.routers import auth, profile, companies, practice_questions
+from app.routers import auth, profile, companies, practice_questions, opportunities, applications
 
 Base.metadata.create_all(bind=engine)
 
@@ -21,6 +21,8 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(companies.router)
 app.include_router(practice_questions.router)
+app.include_router(opportunities.router)
+app.include_router(applications.router)
 
 
 @app.get("/")
