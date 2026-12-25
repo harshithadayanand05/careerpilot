@@ -13,10 +13,11 @@ class PracticeQuestion(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
     title = Column(String, nullable=False)
-    topic = Column(String, nullable=True)          # e.g. Arrays, Trees, DP
-    difficulty = Column(String, nullable=True)      # Easy / Medium / Hard
-    source_url = Column(String, nullable=True)       # link to the problem
-    is_completed = Column(String, default="no")      # "yes" / "no"
+    topic = Column(String, nullable=True)
+    difficulty = Column(String, nullable=True)
+    source_url = Column(String, nullable=True)
+    is_completed = Column(String, default="no")
+    completed_at = Column(DateTime, nullable=True)
 
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 

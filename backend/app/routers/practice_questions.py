@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -58,6 +59,7 @@ def update_question(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Question not found")
 
     question.is_completed = data.is_completed
+    question.completed_at = datetime.now(timezone.utc) if data.is_completed == "yes" else None
     db.commit()
     db.refresh(question)
     return question
