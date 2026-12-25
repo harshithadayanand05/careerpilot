@@ -87,3 +87,43 @@ export function deletePracticeQuestion(id) {
     method: "DELETE",
   })
 }
+export function getOpportunities() {
+  return authedFetch("/opportunities")
+}
+
+export function createOpportunity(data) {
+  return authedFetch("/opportunities", {
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+export function deleteOpportunity(id) {
+  return authedFetch(`/opportunities/${id}`, {
+    method: "DELETE",
+  })
+}
+
+export function getApplications() {
+  return authedFetch("/applications")
+}
+
+export function createApplication(data) {
+  return authedFetch("/applications", {
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+export function updateApplication(id, data) {
+  return authedFetch(`/applications/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  })
+}
+
+export function deleteApplication(id) {
+  return authedFetch(`/applications/${id}`, {
+    method: "DELETE",
+  })
+}

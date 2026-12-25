@@ -34,3 +34,4 @@ from app.models.company import Company  # noqa: E402, F401
 from app.models.opportunity import Opportunity  # noqa: E402, F401
 from app.models.application import Application  # noqa: E402, F401
 from app.models.practice_question import PracticeQuestion  # noqa: E402, F401
+from app.models.mock_test import MockTest, MockTestQuestion, MockTestAttempt  # noqa: E402, F401
