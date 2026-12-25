@@ -127,3 +127,21 @@ export function deleteApplication(id) {
     method: "DELETE",
   })
 }
+export function getMockTests() {
+  return authedFetch("/mock-tests")
+}
+
+export function getMockTestDetail(id) {
+  return authedFetch(`/mock-tests/${id}`)
+}
+
+export function submitMockTest(id, answers, timeTakenSeconds) {
+  return authedFetch(`/mock-tests/${id}/submit`, {
+    method: "POST",
+    body: JSON.stringify({ answers, time_taken_seconds: timeTakenSeconds }),
+  })
+}
+
+export function getMockTestHistory() {
+  return authedFetch("/mock-tests/attempts/history")
+}
