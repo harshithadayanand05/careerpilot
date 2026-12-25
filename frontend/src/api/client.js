@@ -145,3 +145,29 @@ export function submitMockTest(id, answers, timeTakenSeconds) {
 export function getMockTestHistory() {
   return authedFetch("/mock-tests/attempts/history")
 }
+export function getTodayTasks() {
+  return authedFetch("/planner/today")
+}
+
+export function addPlannerTask(data) {
+  return authedFetch("/planner/tasks", {
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+export function togglePlannerTask(id) {
+  return authedFetch(`/planner/tasks/${id}/toggle`, {
+    method: "PUT",
+  })
+}
+
+export function deletePlannerTask(id) {
+  return authedFetch(`/planner/tasks/${id}`, {
+    method: "DELETE",
+  })
+}
+
+export function getStreak() {
+  return authedFetch("/planner/streak")
+}
