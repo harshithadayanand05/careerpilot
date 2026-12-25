@@ -171,3 +171,6 @@ export function deletePlannerTask(id) {
 export function getStreak() {
   return authedFetch("/planner/streak")
 }
+export function getDashboardSummary() {
+  return authedFetch("/dashboard/summary")
+}
