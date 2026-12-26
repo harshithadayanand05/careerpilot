@@ -13,6 +13,7 @@ from app.routers import (
     mock_tests,
     planner,
     dashboard,
+    roadmap,
 )
 
 Base.metadata.create_all(bind=engine)
@@ -36,6 +37,7 @@ app.include_router(applications.router)
 app.include_router(mock_tests.router)
 app.include_router(planner.router)
 app.include_router(dashboard.router)
+app.include_router(roadmap.router)
 
 
 @app.get("/")

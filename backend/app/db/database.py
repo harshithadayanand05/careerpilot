@@ -37,3 +37,4 @@ from app.models.practice_question import PracticeQuestion  # noqa: E402, F401
 from app.models.mock_test import MockTest, MockTestQuestion, MockTestAttempt  # noqa: E402, F401
 from app.models.mock_test import MockTest, MockTestQuestion, MockTestAttempt  # noqa: E402, F401
 from app.models.planner_task import PlannerTask  # noqa: E402, F401
+from app.models.roadmap import RoadmapTopic, RoadmapProgress  # noqa: E402, F401

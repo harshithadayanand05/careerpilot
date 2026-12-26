@@ -16,8 +16,9 @@ class StudentProfile(Base):
     graduation_year = Column(Integer, nullable=True)
     cgpa = Column(Float, nullable=True)
     has_backlog = Column(Boolean, default=False)
-    technical_skills = Column(String, nullable=True)   # comma-separated for now
+    technical_skills = Column(String, nullable=True)
     programming_languages = Column(String, nullable=True)
     areas_of_interest = Column(String, nullable=True)
+    preferred_language = Column(String, default="english")  # "english" or "kannada"
 
     user = relationship("User", backref="profile")

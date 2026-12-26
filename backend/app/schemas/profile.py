@@ -13,6 +13,7 @@ class ProfileUpdate(BaseModel):
     technical_skills: Optional[str] = None
     programming_languages: Optional[str] = None
     areas_of_interest: Optional[str] = None
+    preferred_language: Optional[str] = None
 
 
 class ProfileOut(BaseModel):
@@ -25,6 +26,7 @@ class ProfileOut(BaseModel):
     technical_skills: Optional[str] = None
     programming_languages: Optional[str] = None
     areas_of_interest: Optional[str] = None
+    preferred_language: str = "english"
 
     class Config:
         from_attributes = True
